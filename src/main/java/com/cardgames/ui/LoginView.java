@@ -6,10 +6,14 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+
+import java.util.Optional;
 
 import java.util.List;
 
@@ -38,13 +42,36 @@ public class LoginView {
 
         Button continueButton = new Button("Continue with Selected Player");
         continueButton.setDisable(true);
-        playerList.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) ->
-                continueButton.setDisable(newV == null));
+        Button deleteButton = new Button("Delete Selected Player");
+        deleteButton.setDisable(true);
+        playerList.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            continueButton.setDisable(newV == null);
+            deleteButton.setDisable(newV == null);
+        });
 
         continueButton.setOnAction(e -> {
             String selected = playerList.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 loadAndEnter(playerDAO, selected);
+            }
+        });
+
+        deleteButton.setOnAction(e -> {
+            String selected = playerList.getSelectionModel().getSelectedItem();
+            if (selected == null) {
+                return;
+            }
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                    "Delete player \"" + selected + "\"? This permanently removes their balance "
+                            + "and game history. This cannot be undone.",
+                    ButtonType.YES, ButtonType.NO);
+            confirm.setTitle("Delete Player");
+            confirm.setHeaderText(null);
+            Optional<ButtonType> choice = confirm.showAndWait();
+            if (choice.isPresent() && choice.get() == ButtonType.YES) {
+                playerDAO.deletePlayerByName(selected);
+                playerList.getItems().remove(selected);
+                playerList.getSelectionModel().clearSelection();
             }
         });
 
@@ -72,7 +99,10 @@ public class LoginView {
             MainMenuView.show();
         });
 
-        VBox card = new VBox(14, title, subtitle, new Label(" "), playerList, continueButton,
+        HBox playerActions = new HBox(10, continueButton, deleteButton);
+        playerActions.setAlignment(Pos.CENTER);
+
+        VBox card = new VBox(14, title, subtitle, new Label(" "), playerList, playerActions,
                 orLabel, nameField, createButton);
         card.setAlignment(Pos.CENTER);
         card.getStyleClass().add("card-panel");

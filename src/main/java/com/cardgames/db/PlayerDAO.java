@@ -95,6 +95,24 @@ public class PlayerDAO {
         }
     }
 
+    /** Deletes a player profile and their game history. Irreversible. */
+    public void deletePlayerByName(String name) {
+        Optional<Player> player = findByName(name);
+        if (player.isEmpty()) {
+            return;
+        }
+        int id = player.get().getId();
+        try (PreparedStatement deleteHistory = connection.prepareStatement("DELETE FROM game_history WHERE player_id = ?");
+             PreparedStatement deletePlayer = connection.prepareStatement("DELETE FROM players WHERE id = ?")) {
+            deleteHistory.setInt(1, id);
+            deleteHistory.executeUpdate();
+            deletePlayer.setInt(1, id);
+            deletePlayer.executeUpdate();
+        } catch (SQLException e) {
+            throw new IllegalStateException("Failed to delete player", e);
+        }
+    }
+
     private Player mapRow(ResultSet rs) throws SQLException {
         return new Player(rs.getInt("id"), rs.getString("name"), rs.getLong("balance"), rs.getLong("peak_balance"));
     }
