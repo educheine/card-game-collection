@@ -31,16 +31,27 @@ local SQLite database, so balances and leaderboard standing carry over between s
 - Java 21 (JDK)
 - Maven 3.9+
 
-Both were installed via Homebrew for this project:
+If you already have a JDK 21+ and Maven installed via the standard installers (Oracle,
+Adoptium/Temurin, or your school's provided JDK), `mvn javafx:run` below should just work —
+skip straight to Running.
+
+### macOS + Homebrew note
+
+If you install Java via `brew install openjdk@21`, Homebrew treats it as "keg-only" (it
+won't link `java` onto your PATH automatically, since it's an alternate version) and
+`mvn`/`java` will silently fail to find it. Fix it by adding these to your shell profile
+(`~/.zshrc` on modern macOS):
 
 ```bash
 brew install openjdk@21 maven
-export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+export JAVA_HOME="/opt/homebrew/opt/openjdk@21"   # Apple Silicon
+# export JAVA_HOME="/usr/local/opt/openjdk@21"    # Intel Mac
 export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
-Add the `export` lines to your `~/.zshrc` if you want `java`/`mvn` available in every
-new terminal.
+Open a new terminal (or `source ~/.zshrc`) afterward so the change takes effect. This is a
+one-time environment fix on whichever machine you're building on — it's not part of the
+project itself.
 
 ## Running
 
