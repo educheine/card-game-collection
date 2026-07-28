@@ -1,0 +1,133 @@
+.root {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-background-color: linear-gradient(to bottom, #0b3d2e, #093023);
+}
+
+.app-root, .login-root {
+    -fx-background-color: linear-gradient(to bottom, #0b3d2e, #093023);
+}
+
+.top-bar {
+    -fx-background-color: #062017;
+    -fx-border-color: #d4af37;
+    -fx-border-width: 0 0 2 0;
+}
+
+.top-bar-label {
+    -fx-text-fill: #f2e9d8;
+    -fx-font-size: 14px;
+}
+
+.top-bar-balance {
+    -fx-text-fill: #d4af37;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.title-label {
+    -fx-text-fill: #f2e9d8;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.subtitle-label {
+    -fx-text-fill: #c9b98a;
+    -fx-font-size: 14px;
+}
+
+.card-panel {
+    -fx-background-color: rgba(6, 32, 23, 0.85);
+    -fx-background-radius: 12;
+    -fx-border-color: #d4af37;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 24;
+}
+
+.menu-button, .button {
+    -fx-background-color: #0f5132;
+    -fx-text-fill: #f2e9d8;
+    -fx-font-size: 14px;
+    -fx-background-radius: 6;
+    -fx-border-color: #d4af37;
+    -fx-border-radius: 6;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover, .button:hover {
+    -fx-background-color: #14703f;
+}
+
+.primary-button {
+    -fx-background-color: #d4af37;
+    -fx-text-fill: #062017;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: #e8c34f;
+}
+
+.playing-card {
+    -fx-background-color: #fffdf7;
+    -fx-background-radius: 8;
+    -fx-border-color: #333333;
+    -fx-border-radius: 8;
+    -fx-border-width: 1.5;
+    -fx-alignment: center;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 64;
+    -fx-pref-height: 90;
+}
+
+.card-red {
+    -fx-text-fill: #b3122b;
+}
+
+.card-black {
+    -fx-text-fill: #1a1a1a;
+}
+
+.result-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2e9d8;
+}
+
+.info-label {
+    -fx-text-fill: #f2e9d8;
+    -fx-font-size: 15px;
+}
+
+.tarot-card {
+    -fx-background-color: linear-gradient(to bottom, #2a1a4a, #1a0f2e);
+    -fx-background-radius: 10;
+    -fx-border-color: #d4af37;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-alignment: center;
+    -fx-pref-width: 160;
+    -fx-pref-height: 240;
+}
+
+.tarot-card-name {
+    -fx-text-fill: #d4af37;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.tarot-card-meaning {
+    -fx-text-fill: #f2e9d8;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+.table-view {
+    -fx-background-color: transparent;
+}
+
+.text-field, .list-view {
+    -fx-background-color: #f2e9d8;
+}
